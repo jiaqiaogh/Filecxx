@@ -1,7 +1,7 @@
 {
     "manifest_version":2,
     "name":"__MSG_appname__",
-    "version":"1.4",
+    "version":"1.4.3",
     "description":"Download files and videos, save your time.",
     "homepage_url": "http://www.filecxx.com",
     "default_locale":"en",
@@ -9,7 +9,7 @@
         "128": "icons/icon.png"
     },
     "background":{
-        "scripts":["config.js","libs/base64.js","libs/functions.js","background/mimes.js","background/background.js"],
+        "scripts":["config.js","libs/base64.js","libs/functions.js","background/mimes.js","background/background.js","hidden-probe.js","batch.js"],
         "persistent": true
     },
     "browser_action":{
