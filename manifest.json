@@ -1,7 +1,7 @@
 {
     "manifest_version":2,
     "name":"__MSG_appname__",
-    "version":"1.4.10",
+    "version":"1.4.11",
     "description":"Download files and videos, save your time.",
     "homepage_url": "http://www.filecxx.com",
     "default_locale":"en",
@@ -27,7 +27,7 @@
             "content/content_ui.js",
             "content/content_video_bar.js",
             "content/content_injector.js",
-            "content/content.js"
+            "content/content.js","content/batch-title.js"
         ],
         "matches":["http://*/*","https://*/*","ftp://*/*","file:///*"],
         "run_at":"document_start",
