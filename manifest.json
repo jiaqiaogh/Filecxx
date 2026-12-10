@@ -1,7 +1,7 @@
 {
     "manifest_version":2,
     "name":"__MSG_appname__",
-    "version":"1.4.5",
+    "version":"1.4.6",
     "description":"Download files and videos, save your time.",
     "homepage_url": "http://www.filecxx.com",
     "default_locale":"en",
