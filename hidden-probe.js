@@ -3,7 +3,7 @@ async function filecHiddenProbe(url,signal,diag,kind,sleep,meta){
  const api=chrome.webRequest, filter={urls:['http://*/*','https://*/*']};
  const origin=chrome.runtime.getURL('/').replace(/\/$/,''), roots=new Set([url]), docs=new Set(), requests=new Set(), items=new Set(), pending=new Map(), headers=new Map();
  let last=0, count=0;const frame=document.createElement('iframe');frame.style.cssText='position:absolute;width:1024px;height:768px;left:-12000px;top:0';
- const nonce=crypto.randomUUID();let title='',titleChanged=0;const onTitle=e=>{if(e.source===frame.contentWindow&&e.data?.type==='FC_TITLE_REPLY'&&e.data.nonce===nonce&&typeof e.data.title==='string'&&e.data.title&&e.data.title!==title){title=e.data.title;titleChanged=Date.now()}};
+ const nonce=crypto.randomUUID();let title='',titleChanged=0;const onTitle=e=>{if(e.source===frame.contentWindow&&e.data?.type==='FC_TITLE_REPLY'&&e.data.nonce===nonce&&typeof e.data.title==='string'&&e.data.title&&e.data.title!==title){title=e.data.title;titleChanged=Date.now();diag('动态标题: '+title)}};
  const scoped=x=>x.tabId===-1&&(requests.has(x.requestId)||docs.has(x.documentId)||docs.has(x.parentDocumentId));
  const bind=x=>{requests.add(x.requestId);if(x.documentId)docs.add(x.documentId)};
  const before=x=>{if(x.tabId!==-1)return;if(scoped(x)||(x.type==='sub_frame'&&roots.has(x.url)&&x.initiator===origin))bind(x)};
