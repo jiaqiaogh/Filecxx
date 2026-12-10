@@ -1,0 +1,7 @@
+/**
+    Std UI Kit Library
+    http://ui.stdjs.com
+	module: Image
+*/
+Std.css({".StdUI_Image":{outline:"none",overflow:"hidden",display:"inline-block","*display":"inline","*zoom":1,">":{img:{"float":"left",width:"100%",height:"100%",border:0}}}}),Std.ui.module("Image",{b:"widget",e:{defaultClass:"StdUI_Image",level:1,type:"stretch",src:null,zoom:!0,gray:!1},j:{zoom:function(t){var i=this,e=i.DOMMap;return i.opt("zoom",t,function(){e.img&&e.img&&e.img.css(t?{width:"100%",height:"100%"}:{width:"auto",height:"auto"})})},toBase64:function(){var t=this,i=newDom("canvas").dom,e=i.getContext("2d");i.width=t._image.width,i.height=t._image.height,e.drawImage(t._image,0,0);var a=e.getImageData(0,0,i.width,i.height);return e.putImageData(a,0,0,0,0,a.width,a.height),i.toDataURL()},src:function(t){var i=this,e=i.opts,a=i.DOMMap;return this.opt("src",t,function(){i._image=null,a.img||(i[0].append(a.img=newDom("img")),i.zoom(e.zoom)),Std.loader.image(t,function(o,n){o!==!1&&(a.img.attr("src",t).show(),i.emit("load",i._image=n).gray(e.gray))})})},gray:function(t){var i=this;return i.opt("gray",t,function(){var e=i.opts.value;isEmpty(e)||null===i._image||t!==!1&&(Std.is.ie()?i[0].css("filter","grayscale(100%)"):i[0].css("filter",t?"progid:DXImageTransform.Microsoft.BasicImage(grayscale=1)":""),i.emit("gray",t))})}},k:function(t){t.DOMMap={},t.call_opts("src",!0)},m:{rule:{content:"src"},html:{nodeName:["DIV"],create:function(t){this.value(t.trimHTML())}}}});
+"undefined;"

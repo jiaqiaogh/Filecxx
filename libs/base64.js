@@ -1,0 +1,4 @@
+/**
+ * base64
+*/
+var Base64={reference:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",encode:function(e){if("string"!=typeof e)return null;for(var r,t,n,c,h=0,i=0,f=[];r=(c=e.charCodeAt(h++)<<16|e.charCodeAt(h++)<<8|e.charCodeAt(h++))>>12&63,t=c>>6&63,n=63&c,f[i++]=this.reference.charAt(c>>18&63)+this.reference.charAt(r)+this.reference.charAt(t)+this.reference.charAt(n),h<e.length;);var a=e.length%3,o=f.join("");return(a?o.slice(0,a-3):o)+"===".slice(a||3)},decode:function(e){if("string"!=typeof e)return null;var r,t,n,c,h,i=0,f=0,a=[];for(e+="";r=(h=this.reference.indexOf(e.charAt(i++))<<18|this.reference.indexOf(e.charAt(i++))<<12|(n=this.reference.indexOf(e.charAt(i++)))<<6|(c=this.reference.indexOf(e.charAt(i++))))>>16&255,t=h>>8&255,h=255&h,a[f++]=64==n?String.fromCharCode(r):64==c?String.fromCharCode(r,t):String.fromCharCode(r,t,h),i<e.length;);return a.join("").replace(/\0+$/,"")}};

@@ -1,0 +1,7 @@
+/**
+    Std UI Kit Library
+    http://ui.stdjs.com
+	module: SpinBox
+*/
+Std.ui.module("SpinBox",{b:"LineEdit",e:{type:"number",step:1,value:0,minWidth:32,minHeight:12,defaultClass:"StdUI_SpinBox",validator:"Number","float":2},n:{initKeybordEvents:function(){var e=this;e[0].on("keydown",function(n){var t=n.keyCode;e.enable()&&(38===t?e.value(float(e.value())+e.step()).select():40===t&&e.value(float(e.value())-e.step()).select())})},initSpinHandle:function(){var e=this,n=e.DOMMap,t=function(){e.enable()&&e.value(float(e.value())+e.step()).select()},i=function(){e.enable()&&e.value(float(e.value())-e.step()).select()};e[0].append(n.handles=newDiv("_handles").append([n.add=newDiv("_handle _add").mouse({down:t,interval:50,longpress:t}),n.subtract=newDiv("_handle _subtract").mouse({down:i,interval:50,longpress:i})]).on("mousedown",function(e){e.preventDefault()}))}},g:{render:function(){this.initKeybordEvents()}},j:{step:function(e){return this.opt("step",e)},"float":function(e){return this.opt("float",e)},value:function(e){var n=this,t=n.opts,i=n.DOMMap;return void 0===e?float(i.input.value()):(isNumber(e)||(e=float(e)),"infinite"!==t.min&&e<t.min&&(e=t.min),"infinite"!==t.max&&e>t.max&&(e=t.max),n.placeHolderVisible(""===e),"number"==t.type?i.input.value(float(e).toFixed(t["float"])):"int"==t.type&&i.input.value(int(e)),n)}},k:function(e){e.initSpinHandle()}});
+"undefined;"

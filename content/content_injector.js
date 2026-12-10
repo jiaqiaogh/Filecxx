@@ -1,0 +1,2 @@
+
+let injector={inject_script:function(e,t){let n=document.getElementsByTagName("head")[0]||document.getElementsByTagName("html")[0],c=document.createElement("script");c.setAttribute("type","text/javascript"),c.src=chrome.extension.getURL(e),c.onload=function(){t&&t()},n&&n.appendChild(c)},inject_css:function(e){let t=document.getElementsByTagName("head")[0]||document.getElementsByTagName("html")[0];var n=document.createElement("link");n.href=chrome.extension.getURL(e),n.type="text/css",n.rel="stylesheet",t.appendChild(n)}};
